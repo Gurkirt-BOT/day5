@@ -39,14 +39,16 @@ def transform_weather_data():
     merged_df = pd.merge(cleaned_data, weather_df, on="city", how="inner")
 
     #add a derived column for temperature category
-    merged_df['Temperature_Category'] = np.where(merged_df['temperature'] < 15, 'Cold', 
+    merged_df['temperature_category'] = np.where(merged_df['temperature'] < 15, 'Cold', 
                                       np.where(merged_df['temperature'] <= 25, 'Moderate', 'Hot'))
 
     #add a derived column for population bucket
     bins=[0, 1_000_000, 5_000_000, 10_000_000, float('inf')]
     labels=['0M-1M', '1M-5M', '5M-10M', '10M+']
 
-    merged_df['Population_Bucket']  = pd.cut(merged_df['population'], bins= bins, labels=labels, right=False)
+    merged_df['population_bucket']  = pd.cut(merged_df['population'], bins= bins, labels=labels, right=False)
+
+    merged_df.columns = merged_df.columns.str.strip().str.lower()  # Ensure consistency
 
     merged_df.to_csv("data/processed/merged.csv", index=False)
 
