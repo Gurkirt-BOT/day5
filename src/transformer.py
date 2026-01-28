@@ -2,8 +2,8 @@ import pandas as pd
 import numpy as np
 import json
 import glob
-from data_loader import load_cities
-from data_cleaner import clean_city_data
+from src.data_loader import load_cities
+from src.data_cleaner import clean_city_data
 
 def transform_weather_data():
     #load and clean city data
@@ -55,6 +55,6 @@ def transform_weather_data():
 if __name__ == "__main__":  
     final_df = transform_weather_data()
     print(final_df.head())
-    
+
     print(f"Total records after transformation: {len(final_df)}")
     
