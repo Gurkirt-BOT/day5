@@ -2,8 +2,7 @@ import pandas as pd
 import numpy as np
 import json
 import glob
-from src.data_loader import load_cities
-from src.data_cleaner import clean_city_data
+from src import load_cities, clean_city_data
 
 def transform_weather_data():
     #load and clean city data

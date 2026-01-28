@@ -1,6 +1,6 @@
 import pytest
 import pandas as pd
-from src.data_cleaner import clean_city_data
+from src import clean_city_data
 
 def test_clean_city_data_handle_null_values():
     # Create a DataFrame with some null values in crucial columns

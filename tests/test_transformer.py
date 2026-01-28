@@ -1,12 +1,7 @@
 import pytest
 import pandas as pd
-from src.transformer import transform_weather_data
+from src import transform_weather_data
 from unittest.mock import patch
-import sys
-import os
-
-# Add the 'src' directory to the Python path
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
 
 # Mocking the 'transform_weather_data' function to avoid external API calls
 @patch("src.transformer.transform_weather_data")
